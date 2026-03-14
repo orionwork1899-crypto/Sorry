@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry My Love ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(120deg,#141E30,#243B55);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* floating hearts */
+
+.bg-hearts{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-1;
+}
+
+.bg-hearts span{
+position:absolute;
+font-size:22px;
+color:#ff4d88;
+opacity:0.6;
+animation:float 12s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh) scale(0.5);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+
+/* glass UI */
+
+.glass{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+border-radius:20px;
+padding:35px;
+max-width:700px;
+margin:auto;
+margin-top:90px;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.page{display:none;}
+.active{display:block;}
+
+h1{font-size:38px}
+
+p{
+font-size:19px;
+line-height:1.6;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin:15px;
+background:#ff2e63;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.no{
+background:#333;
+position:absolute;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="loveMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2d9c1d3f62.mp3?filename=romantic-background-112199.mp3" type="audio/mpeg">
+</audio>
+
+<div class="bg-hearts">
+<span style="left:10%;animation-delay:0s">❤</span>
+<span style="left:25%;animation-delay:2s">❤</span>
+<span style="left:40%;animation-delay:4s">❤</span>
+<span style="left:60%;animation-delay:1s">❤</span>
+<span style="left:75%;animation-delay:3s">❤</span>
+<span style="left:90%;animation-delay:5s">❤</span>
+</div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+<div class="glass">
+
+<h1>Hey Love ❤️</h1>
+
+<p>
+I know you’re upset with me right now and honestly… I deserve it.
+</p>
+
+<p>
+I made a mistake and I’m really sorry for hurting you.
+</p>
+
+<p>
+But before you stay angry forever, I made something for you from my heart.
+</p>
+
+<button onclick="nextPage(2)">Please read this ❤️</button>
+
+</div>
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+<div class="glass">
+
+<h1>I’m Truly Sorry 💔</h1>
+
+<p>
+Hurting you was never my intention.
+</p>
+
+<p>
+You mean so much to me and seeing you upset because of me hurts even more.
+</p>
+
+<p>
+I wish I could go back and change what happened, but since I can’t, all I can do is promise to learn from it.
+</p>
+
+<button onclick="nextPage(3)">One more thing...</button>
+
+</div>
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="page" id="page3">
+<div class="glass">
+
+<h1>My Promise 🤍</h1>
+
+<p>
+I know saying “sorry” doesn’t fix everything instantly.
+</p>
+
+<p>
+But I promise I will learn from my mistake and I will do better.
+</p>
+
+<p>
+You are someone I never want to lose, and I will always try to make you happy.
+</p>
+
+<button onclick="nextPage(4)">Just one last question</button>
+
+</div>
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="page" id="page4">
+<div class="glass">
+
+<h1>One Last Question 💖</h1>
+
+<h2>Will you stay with me forever?</h2>
+
+<button onclick="yesForever()">YES ❤️</button>
+
+<button class="no" id="noBtn">NO 😜</button>
+
+</div>
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="page" id="page5">
+<div class="glass">
+
+<h1>❤️</h1>
+
+<p id="loveLetter"></p>
+
+</div>
+</div>
+
+<script>
+
+function nextPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById("page"+page).classList.add('active');
+}
+
+/* running NO button */
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+const x=Math.random()*window.innerWidth*0.8;
+const y=Math.random()*window.innerHeight*0.8;
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
+
+function yesForever(){
+
+nextPage(5);
+
+document.getElementById("loveMusic").play();
+
+typeLetter();
+
+fireworks();
+
+}
+
+function typeLetter(){
+
+const text=`My love,
+
+Thank you for giving me another chance.
+
+I know I made a mistake and I’m truly sorry for hurting you.
+
+But one thing I want you to always know is how much you mean to me.
+
+You are the most special person in my life.
+
+I promise to learn from my mistakes and become a better person for us.
+
+No matter what happens, I will always choose you.
+
+Forever yours ❤️ 
+
+I love you So So So Much ❤️ `;
+
+let i=0;
+const speed=40;
+
+function typing(){
+if(i<text.length){
+document.getElementById("loveLetter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}
+}
+
+typing();
+
+}
+
+function fireworks(){
+
+for(let i=0;i<80;i++){
+
+let fire=document.createElement("div");
+
+fire.innerHTML="✨";
+
+fire.style.position="fixed";
+fire.style.left=Math.random()*100+"vw";
+fire.style.top=Math.random()*100+"vh";
+fire.style.fontSize="25px";
+
+document.body.appendChild(fire);
+
+setTimeout(()=>{fire.remove()},2000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
